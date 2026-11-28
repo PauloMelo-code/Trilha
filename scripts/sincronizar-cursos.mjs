@@ -27,7 +27,10 @@ if (!r.ok || corpo.erro) {
 }
 // A 4funead pode devolver uma lista ou um objeto com o ID de cada curso como chave.
 const bruto = corpo.resultado ?? {};
-const idDe = (c) => c?.id ?? c?.idcurso ?? c?.id_curso ?? c?.ID ?? c?.codigo ?? c?.curso_id;
+// A rota cursos/listar não traz o campo ID. A capa de cada curso fica em
+// .../imagemcursos/<ID>.jpg, então o número do arquivo é usado como ID.
+const idDaCapa = (c) => String(c?.capa_image ?? '').match(/\/imagemcursos\/(\d+)\.(?:jpe?g|png|webp|gif)$/i)?.[1];
+const idDe = (c) => c?.id ?? c?.idcurso ?? c?.id_curso ?? c?.ID ?? c?.codigo ?? c?.curso_id ?? idDaCapa(c);
 const entradas = Array.isArray(bruto) ? [] : Object.entries(bruto);
 // Chaves 0, 1, 2... são só a posição na lista, não o ID.
 const chavesSaoPosicao = entradas.every(([chave], i) => chave === String(i));
@@ -43,6 +46,18 @@ if (!lista.some((c) => c._id !== undefined && c._id !== null && c._id !== '')) {
   console.error('\nA resposta não traz o ID dos cursos. Estrutura recebida (me mande este trecho):');
   console.error(JSON.stringify({ chaves: Object.keys(corpo), exemplo: Array.isArray(bruto) ? bruto[0] : Object.entries(bruto)[0] }).slice(0, 1500));
   process.exit(1);
+}
+
+// Trava: se dois cursos diferentes tiverem o mesmo número, o número não é um ID confiável.
+const vistos = new Map();
+for (const c of lista) {
+  if (!c._id) continue;
+  const outro = vistos.get(String(c._id));
+  if (outro && normalizar(outro) !== normalizar(c.nome)) {
+    console.error(`Os cursos "${outro}" e "${c.nome}" têm o mesmo número (${c._id}). Nada foi gravado.`);
+    process.exit(1);
+  }
+  vistos.set(String(c._id), c.nome);
 }
 
 const client = new pg.Client({ connectionString: DATABASE_URL });
@@ -63,6 +78,7 @@ for (const { nome } of rows) {
 await client.end();
 
 console.log(`IDs gravados: ${rows.length - semPar.length} de ${rows.length}.`);
+console.log('Confira na compra de teste: os cursos liberados na área do aluno têm que ser os da trilha comprada.');
 if (semPar.length) {
   console.log('\nNão encontrei estes cursos pelo nome. Ajuste com um UPDATE no banco:');
   for (const n of semPar) console.log(`  - ${n}`);
