@@ -8,3 +8,4 @@ out
 next-env.d.ts
 cursos.json
 .DS_Store
+tsconfig.tsbuildinfo
