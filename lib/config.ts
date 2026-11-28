@@ -8,8 +8,8 @@ export function config() {
     emailSuporte: process.env.EMAIL_SUPORTE ?? '',
     empresaNome: process.env.EMPRESA_NOME || '4FUN Escola de Tecnologia',
     empresaCnpj: process.env.EMPRESA_CNPJ || '20.907.216/0001-42',
-    empresaEndereco: process.env.EMPRESA_ENDERECO ?? '[ENDEREÇO]',
-    foro: process.env.FORO ?? '[CIDADE/UF]',
+    empresaEndereco: process.env.EMPRESA_ENDERECO || 'Rua da Consolação, 881, São Paulo – SP',
+    foro: process.env.FORO || 'São Paulo – SP',
     portalAluno: process.env.LMS_PORTAL_URL ?? '',
   };
 }

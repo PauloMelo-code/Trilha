@@ -44,7 +44,7 @@ Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com libe
 | `WHATSAPP_SUPORTE` | `5511987959188` |
 | `EMAIL_SUPORTE` | `contatopaulonvr@gmail.com` |
 | `EMPRESA_NOME`, `EMPRESA_CNPJ` | `4FUN Escola de Tecnologia` e `20.907.216/0001-42` (já são o padrão) |
-| `EMPRESA_ENDERECO`, `FORO` | Endereço da 4FUN e cidade/UF do foro, para os Termos |
+| `EMPRESA_ENDERECO`, `FORO` | `Rua da Consolação, 881, São Paulo – SP` e `São Paulo – SP` (já são o padrão) |
 | `CURRICULO_PRONTO_URL` | Opcional. Deixe vazio para usar a página `/curriculo-pronto` do próprio site |
 
 Nenhuma chave fica no código. Mudou uma variável? Basta reiniciar o app.
