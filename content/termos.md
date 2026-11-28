@@ -6,7 +6,7 @@
 
 O Trilha Contratado é um serviço de venda de acesso a cursos livres online, oferecido por **{{EMPRESA_NOME}}**, CNPJ **{{EMPRESA_CNPJ}}**, com sede em **{{EMPRESA_ENDERECO}}** ("nós").
 
-Os cursos são ministrados e os certificados são emitidos pela **4FUN Escola de Tecnologia**, CNPJ 20.907.216/0001-42 ("instituição de ensino").
+Os cursos são ministrados e os certificados são emitidos pela **4FUN Escola de Tecnologia**, CNPJ 20.907.216/0001-42 ("instituição de ensino"), que também é a responsável pela venda.
 
 Ao comprar ou usar o serviço, você declara que leu e concorda com estes Termos e com a [Política de Privacidade](/privacidade).
 

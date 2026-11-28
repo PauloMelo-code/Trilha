@@ -42,7 +42,8 @@ Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com libe
 | `META_PIXEL_ID` | `1700004051778515` |
 | `WHATSAPP_SUPORTE` | `5511987959188` |
 | `EMAIL_SUPORTE` | `contatopaulonvr@gmail.com` |
-| `EMPRESA_NOME`, `EMPRESA_CNPJ`, `EMPRESA_ENDERECO`, `FORO` | Dados de quem vende (rodapé e Termos) |
+| `EMPRESA_NOME`, `EMPRESA_CNPJ` | `4FUN Escola de Tecnologia` e `20.907.216/0001-42` (já são o padrão) |
+| `EMPRESA_ENDERECO`, `FORO` | Endereço da 4FUN e cidade/UF do foro, para os Termos |
 | `CURRICULO_PRONTO_URL` | Link do arquivo do Currículo Pronto (order bump) |
 
 Nenhuma chave fica no código. Mudou uma variável? Basta reiniciar o app.

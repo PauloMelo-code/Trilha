@@ -288,7 +288,9 @@ export function Rodape({ config }: { config: Config }) {
     <footer className="rodape">
       <Marca />
       <span>{config.empresaNome} · CNPJ {config.empresaCnpj}</span>
-      <span>Cursos ministrados e certificados pela {ESCOLA.nome}, CNPJ {ESCOLA.cnpj}.</span>
+      {config.empresaCnpj !== ESCOLA.cnpj && (
+        <span>Cursos ministrados e certificados pela {ESCOLA.nome}, CNPJ {ESCOLA.cnpj}.</span>
+      )}
       <nav>
         <a href="/termos">Termos de uso</a>
         <a href="/privacidade">Política de privacidade</a>
