@@ -1,0 +1,23 @@
+// Configuração lida em tempo de execução (variáveis do EasyPanel).
+// Mudar um valor aqui só exige reiniciar o app, não um novo build.
+export function config() {
+  return {
+    siteUrl: process.env.SITE_URL ?? 'https://quiz.lideresdeimpacto.com.br',
+    pixelId: process.env.META_PIXEL_ID ?? '',
+    whatsappSuporte: process.env.WHATSAPP_SUPORTE ?? '',
+    emailSuporte: process.env.EMAIL_SUPORTE ?? '',
+    empresaNome: process.env.EMPRESA_NOME ?? '[RAZÃO SOCIAL]',
+    empresaCnpj: process.env.EMPRESA_CNPJ ?? '[00.000.000/0001-00]',
+    empresaEndereco: process.env.EMPRESA_ENDERECO ?? '[ENDEREÇO]',
+    foro: process.env.FORO ?? '[CIDADE/UF]',
+    portalAluno: process.env.LMS_PORTAL_URL ?? '',
+  };
+}
+
+export type Config = ReturnType<typeof config>;
+
+// Instituição que ministra os cursos e emite os certificados.
+export const ESCOLA = {
+  nome: '4FUN Escola de Tecnologia',
+  cnpj: '20.907.216/0001-42',
+};
