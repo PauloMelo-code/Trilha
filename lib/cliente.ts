@@ -97,9 +97,14 @@ export function consentiu() {
 // Evento no Pixel (navegador) e o MESMO evento pela API de Conversões (servidor), com o mesmo eventID:
 // a Meta junta os dois e conta uma vez só. O servidor só envia se a pessoa aceitou os cookies.
 // `ph`: WhatsApp digitado (vai com hash SHA-256, feito no servidor), melhora a correspondência do evento.
-export function pixel(evento: string, params?: Record<string, unknown>, custom = false, ph?: string) {
+export function pixel(evento: string, params?: Record<string, unknown>, custom = false, ph?: string, tentativa = 0) {
+  if (!consentiu()) return;
   const fbq = (window as unknown as { fbq?: Fbq }).fbq;
-  if (!fbq || !consentiu()) return;
+  if (!fbq) {
+    // o Pixel carrega num efeito do layout, que roda depois do efeito da página: espera até 3 s
+    if (tentativa < 15) setTimeout(() => pixel(evento, params, custom, ph, tentativa + 1), 200);
+    return;
+  }
   const eventID = novoId();
   fbq(custom ? 'trackCustom' : 'track', evento, params ?? {}, { eventID });
   enviarServidor(evento, eventID, params, ph);
