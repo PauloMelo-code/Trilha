@@ -39,6 +39,16 @@ export async function POST(req: Request) {
   }
   if (eventos.length === 0) return Response.json({ ok: true, ignorado: true });
 
+  // Só processa ofertas cadastradas (db/seed.sql). Um aviso de teste da Wiven ou de
+  // outro produto da conta não pode criar aluno nem mandar mensagem.
+  const { rows: conhecidas } = await db.query('select codigo from ofertas where codigo = any($1)', [
+    eventos.map((e) => e.ofertaCodigo),
+  ]);
+  const nossas = new Set(conhecidas.map((r) => r.codigo as string));
+  const ignoradas = eventos.filter((e) => !nossas.has(e.ofertaCodigo)).map((e) => e.ofertaCodigo);
+  eventos = eventos.filter((e) => nossas.has(e.ofertaCodigo));
+  if (eventos.length === 0) return Response.json({ ok: true, ignorado: true, ofertaDesconhecida: ignoradas });
+
   for (const ev of eventos) {
     try {
       if (ev.tipo === 'aprovado') await liberar(ev, payload);
