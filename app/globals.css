@@ -260,3 +260,19 @@ details.faq p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
 .cookies .recusar { background: transparent; color: var(--white); border: 1px solid rgba(255, 255, 255, 0.35); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Currículo Pronto (página de entrega) */
+.subtitulo-secao { margin: 0; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -0.3px; }
+.guia { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius); background: var(--ink); color: var(--white); text-decoration: none; }
+.guia:hover { color: var(--white); }
+.guia-textos, .dl-textos { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.guia-titulo { font-family: var(--display); font-weight: 700; font-size: 17px; }
+.guia-sub { font-size: 13px; color: #c9d3cc; }
+.downloads { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.downloads li + li { border-top: 1px solid var(--line); }
+.downloads a { display: flex; align-items: center; gap: 12px; padding: 14px; min-height: 64px; color: var(--ink); text-decoration: none; }
+.downloads a:hover { background: var(--grey); color: var(--ink); }
+.dl-titulo { font-weight: 700; font-size: 15.5px; }
+.dl-sub { font-size: 13px; color: var(--muted); }
+.baixar { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; height: 40px; padding: 0 12px; border-radius: 12px; background: var(--grey); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.baixar.claro { background: var(--accent); color: var(--ink); }

@@ -146,6 +146,9 @@ export function Obrigado({ funil, config }: { funil: Funil; config: Config }) {
             <Icone nome="whatsapp-logo-green" tamanho={20} /> Não recebeu? Fale com o assistente
           </a>
         )}
+        <a className="link-discreto" style={{ alignSelf: 'center' }} href="/curriculo-pronto">
+          Adicionou o Currículo Pronto? Baixe os modelos aqui
+        </a>
         <p className="nota">A liberação no Pix costuma levar poucos minutos. No cartão, depende da aprovação da operadora.</p>
         {/* Mantém o funil da Wiven ativo também na página final, como pede a documentação. */}
         <div aria-hidden="true" style={{ height: 0, overflow: 'hidden' }}>

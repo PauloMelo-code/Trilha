@@ -13,6 +13,7 @@ Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com libe
 | `/upsell` | Oferta do Inglês depois da compra (funil da Wiven). `?funil=passaporte` para quem comprou o Passaporte |
 | `/downsell` | Upgrade para as 8 trilhas por + R$ 9,90 (quem recusou o Inglês) |
 | `/obrigado` | Compra confirmada e próximos passos |
+| `/curriculo-pronto` | Entrega do Currículo Pronto (order bump): 8 modelos em Word e o Guia de Entrevista em PDF. Fora do Google |
 | `/termos` e `/privacidade` | Textos legais (rascunho, revisar com advogado) |
 | `POST /api/webhooks/wiven` | Recebe os avisos da Wiven |
 
@@ -44,7 +45,7 @@ Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com libe
 | `EMAIL_SUPORTE` | `contatopaulonvr@gmail.com` |
 | `EMPRESA_NOME`, `EMPRESA_CNPJ` | `4FUN Escola de Tecnologia` e `20.907.216/0001-42` (já são o padrão) |
 | `EMPRESA_ENDERECO`, `FORO` | Endereço da 4FUN e cidade/UF do foro, para os Termos |
-| `CURRICULO_PRONTO_URL` | Link do arquivo do Currículo Pronto (order bump) |
+| `CURRICULO_PRONTO_URL` | Opcional. Deixe vazio para usar a página `/curriculo-pronto` do próprio site |
 
 Nenhuma chave fica no código. Mudou uma variável? Basta reiniciar o app.
 
@@ -58,6 +59,7 @@ Nenhuma chave fica no código. Mudou uma variável? Basta reiniciar o app.
 | Tela de resultado e planos | `components/Resultado.tsx` |
 | Upsell, downsell e obrigado | `components/PosCompra.tsx` |
 | Textos de WhatsApp | `lib/mensagens.ts` |
+| Modelos de currículo e guia (arquivos) | `public/curriculo-pronto/` (troque o arquivo mantendo o nome) e a lista em `lib/curriculo.ts` |
 | Termos e Política | `content/termos.md` e `content/privacidade.md` |
 | Cores e espaçamentos | `app/globals.css` |
 

@@ -1,5 +1,7 @@
 import type { EventoWiven } from './wiven';
 import { lms, type Aluno } from './lms';
+import { config } from './config';
+import { CURRICULO_PASTA } from './curriculo';
 
 // Uazapi: POST /send/text, token da instância no cabeçalho "token".
 // Número só com dígitos, com o 55 na frente: 5511999999999.
@@ -50,11 +52,12 @@ export async function enviarAcesso(ev: EventoWiven, aluno: Aluno, primeiroCurso?
 }
 
 export async function enviarLinkCurriculo(ev: EventoWiven) {
-  const link = process.env.CURRICULO_PRONTO_URL;
-  if (!ev.whatsapp || !link) return;
+  // Por padrão, a página de entrega do próprio site. CURRICULO_PRONTO_URL só troca o endereço.
+  const link = process.env.CURRICULO_PRONTO_URL || `${config().siteUrl}${CURRICULO_PASTA}`;
+  if (!ev.whatsapp) return;
   const primeiroNome = ev.nome.split(' ')[0] || 'Olá';
   await enviarWhatsApp(
     ev.whatsapp,
-    `${primeiroNome}, aqui está o seu Currículo Pronto: ${link}\nAbra, escolha o modelo da sua área e preencha com os cursos que você concluir.`,
+    `${primeiroNome}, aqui está o seu Currículo Pronto: ${link}\n\nLá você baixa os 8 modelos de currículo (um por área) e o Guia de Entrevista com as perguntas mais comuns e exemplos de resposta.`,
   );
 }
