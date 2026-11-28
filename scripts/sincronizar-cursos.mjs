@@ -25,11 +25,25 @@ if (!r.ok || corpo.erro) {
   console.error('A 4funead respondeu com erro:', corpo.erro || r.status);
   process.exit(1);
 }
-const lista = Array.isArray(corpo.resultado) ? corpo.resultado : Object.values(corpo.resultado ?? {});
-console.log(`A 4funead devolveu ${lista.length} cursos.`);
-if (lista[0]) console.log('Campos do primeiro curso:', Object.keys(lista[0]).join(', '));
-
-const idDe = (c) => c.id ?? c.idcurso ?? c.id_curso ?? c.ID ?? c.codigo;
+// A 4funead pode devolver uma lista ou um objeto com o ID de cada curso como chave.
+const bruto = corpo.resultado ?? {};
+const idDe = (c) => c?.id ?? c?.idcurso ?? c?.id_curso ?? c?.ID ?? c?.codigo ?? c?.curso_id;
+const entradas = Array.isArray(bruto) ? [] : Object.entries(bruto);
+// Chaves 0, 1, 2... são só a posição na lista, não o ID.
+const chavesSaoPosicao = entradas.every(([chave], i) => chave === String(i));
+const lista = Array.isArray(bruto)
+  ? bruto.map((c) => ({ ...c, _id: idDe(c) }))
+  : entradas.map(([chave, c]) => ({ ...c, _id: idDe(c) ?? (chavesSaoPosicao ? undefined : chave) }));
+console.log(`A 4funead devolveu ${lista.length} cursos (${Array.isArray(bruto) ? 'lista' : 'objeto com chaves'}).`);
+if (lista[0]) {
+  console.log('Campos do primeiro curso:', Object.keys(lista[0]).filter((k) => k !== '_id').join(', '));
+  console.log('Primeiro curso:', JSON.stringify({ nome: lista[0].nome, id: lista[0]._id }));
+}
+if (!lista.some((c) => c._id !== undefined && c._id !== null && c._id !== '')) {
+  console.error('\nA resposta não traz o ID dos cursos. Estrutura recebida (me mande este trecho):');
+  console.error(JSON.stringify({ chaves: Object.keys(corpo), exemplo: Array.isArray(bruto) ? bruto[0] : Object.entries(bruto)[0] }).slice(0, 1500));
+  process.exit(1);
+}
 
 const client = new pg.Client({ connectionString: DATABASE_URL });
 await client.connect();
@@ -39,7 +53,7 @@ const porNome = new Map(lista.map((c) => [normalizar(c.nome), c]));
 const semPar = [];
 for (const { nome } of rows) {
   const c = porNome.get(normalizar(nome));
-  const id = c && idDe(c);
+  const id = c?._id;
   if (!id) {
     semPar.push(nome);
     continue;
