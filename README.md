@@ -2,7 +2,7 @@
 
 Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com liberação automática.
 
-**Como funciona:** o anúncio leva ao quiz → a pessoa vê o plano e escolhe → paga no checkout da Wiven → a Wiven avisa este app (webhook) → o app cria o aluno na 4funead, libera os cursos e manda login e senha por WhatsApp (Uazapi) e e-mail (4funead).
+**Como funciona:** o anúncio leva ao quiz → a pessoa vê o plano e escolhe → paga no checkout da Wiven → a Wiven avisa este app (webhook) → o app cria o aluno na 4funead, libera os cursos e manda login e senha por WhatsApp (Uazapi), pelo e-mail da 4funead e pelo e-mail próprio (SMTP da Hostinger).
 
 ## Páginas
 
@@ -39,6 +39,9 @@ Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com libe
 | `LMS_SEXO_PADRAO` | Deixe vazio. Só preencha se a 4funead recusar o cadastro sem sexo |
 | `UAZAPI_URL` | `https://liaautomacoes.uazapi.com` |
 | `UAZAPI_TOKEN` | Token da instância (gere um novo, o antigo foi exposto) |
+| `SMTP_HOST`, `SMTP_PORTA`, `SMTP_USUARIO` | `smtp.hostinger.com`, `465`, `contato@lideresdeimpacto.com.br` |
+| `SMTP_SENHA` | Senha da caixa de e-mail na Hostinger (só no EasyPanel) |
+| `SMTP_REMETENTE` | `Trilha Contratado <contato@lideresdeimpacto.com.br>` |
 | `SITE_URL` | `https://quiz.lideresdeimpacto.com.br` |
 | `META_PIXEL_ID` | `1700004051778515` |
 | `WHATSAPP_SUPORTE` | `5511987959188` |
@@ -58,7 +61,7 @@ Nenhuma chave fica no código. Mudou uma variável? Basta reiniciar o app.
 | Telas do quiz | `components/Quiz.tsx` |
 | Tela de resultado e planos | `components/Resultado.tsx` |
 | Upsell, downsell e obrigado | `components/PosCompra.tsx` |
-| Textos de WhatsApp | `lib/mensagens.ts` |
+| Textos de WhatsApp e de e-mail | `lib/mensagens.ts` (visual do e-mail em `lib/email.ts`) |
 | Modelos de currículo e guia (arquivos) | `public/curriculo-pronto/` (troque o arquivo mantendo o nome) e a lista em `lib/curriculo.ts` |
 | Termos e Política | `content/termos.md` e `content/privacidade.md` |
 | Cores e espaçamentos | `app/globals.css` |

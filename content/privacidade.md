@@ -48,6 +48,7 @@ Compartilhamos apenas o necessário, com empresas que nos ajudam a prestar o ser
 - **Wiven:** processamento de pagamento e checkout.
 - **4FUN Escola de Tecnologia:** criação do acesso, plataforma de aulas, certificados e envio do e-mail com login e senha.
 - **Uazapi:** envio das mensagens de WhatsApp.
+- **Hostinger:** envio dos e-mails da Trilha Contratado.
 - **Hospedagem:** servidores do site e do banco de dados.
 - **Meta:** medição de anúncios, com consentimento.
 - **Autoridades públicas:** quando a lei ou uma ordem judicial exigir.
