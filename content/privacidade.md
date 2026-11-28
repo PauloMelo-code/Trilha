@@ -37,7 +37,7 @@ Os dados completos do cartão ficam com a plataforma de pagamento. Nós não os 
 
 ### 5. Cookies e Pixel da Meta
 
-Usamos cookies essenciais para o site funcionar e, com o seu consentimento, o **Pixel da Meta** (Facebook e Instagram) para medir quais anúncios trazem visitas e compras. O pixel pode registrar eventos como "iniciou o diagnóstico", "viu a oferta" e "comprou", ligados ao seu navegador. A Meta trata esses dados conforme a política de privacidade dela.
+Usamos cookies essenciais para o site funcionar e, com o seu consentimento, o **Pixel da Meta** (Facebook e Instagram) para medir quais anúncios trazem visitas e compras. O pixel pode registrar eventos como "iniciou o diagnóstico", "viu a oferta" e "comprou", ligados ao seu navegador. Com o mesmo consentimento, nosso servidor envia esses eventos também pela API de Conversões da Meta, com o endereço IP, o navegador e, se você informar, o seu WhatsApp transformado em código (hash), sem o número aberto. A Meta trata esses dados conforme a política de privacidade dela.
 
 Você pode recusar cookies não essenciais no aviso do site, apagar cookies no seu navegador e ajustar as preferências de anúncio na sua conta da Meta.
 

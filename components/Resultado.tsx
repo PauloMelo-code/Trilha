@@ -245,7 +245,7 @@ function GuardarPlano({ sessaoId }: { sessaoId: string }) {
       const b = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(b.erro || 'Não foi possível enviar.');
       setEstado('ok');
-      pixel('Lead', {});
+      pixel('Lead', {}, false, numero);
     } catch (er) {
       setErro((er as Error).message);
       setEstado('erro');

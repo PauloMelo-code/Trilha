@@ -44,6 +44,8 @@ Quiz de diagnóstico + venda de trilhas de cursos (R$ 19,90 / R$ 29,90) com libe
 | `SMTP_REMETENTE` | `Trilha Contratado <contato@lideresdeimpacto.com.br>` |
 | `SITE_URL` | `https://quiz.lideresdeimpacto.com.br` |
 | `META_PIXEL_ID` | `1700004051778515` |
+| `META_CAPI_TOKEN` | Token da API de Conversões (Gerenciador de Eventos › Trilha › Configurações › Gerar token de acesso). O mesmo token vai nos produtos da Wiven |
+| `META_TEST_EVENT_CODE` | Opcional, só no teste: código da aba Eventos de teste. Apague depois |
 | `WHATSAPP_SUPORTE` | `5511987959188` |
 | `EMAIL_SUPORTE` | `contatopaulonvr@gmail.com` |
 | `EMPRESA_NOME`, `EMPRESA_CNPJ` | `4FUN Escola de Tecnologia` e `20.907.216/0001-42` (já são o padrão) |
